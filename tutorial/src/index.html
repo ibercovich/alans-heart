@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alan's Heart</title>
+<meta name="description" content="Build guide for a life-size silicone heart that swells with every beat, driven by an audio signal.">
+<style>
+/*@FONTS*/
+/*@CSS*/
+</style>
+</head>
+<body>
+<div class="layout">
+<main class="article">
+
+<header class="masthead block" id="top" data-view="hero" data-title="Alan's Heart">
+  <p class="eyebrow">Build guide · 14 steps</p>
+  <h1>Alan's Heart</h1>
+  <p class="standfirst">A life-size silicone heart that swells and firms in your hands with every beat. Any phone or laptop sets the strength, length and rate of each beat through a 3.5&nbsp;mm audio jack.</p>
+  <dl class="facts">
+    <div><dt>Size</dt><dd>112 × 110 × 114 mm, about 550 g</dd></div>
+    <div><dt>You make</dt><dd>One silicone casting, 4 printed parts</dd></div>
+    <div><dt>Skills</dt><dd>Pouring silicone, soldering, flashing a Pico</dd></div>
+    <div><dt>Cost</dt><dd>$250–425, checked Dec 2026</dd></div>
+  </dl>
+  <p class="status"><strong>Not built yet.</strong> This design has been checked on the computer only: the parts as 3D models and the firmware in desktop tests. Nobody has printed, cast or run it. <a href="#checked">What has been checked</a> lists the details.</p>
+  <div class="actions">
+    <button class="btn primary" data-bundle="all" data-zip="alans-heart.zip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>Download all files (.zip)</button>
+    <a class="btn" href="#supplies">Shopping list</a>
+    <a class="btn" href="#print">Start building</a>
+  </div>
+  <p class="save-msg" role="status"></p>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#how"><span class="n">A</span>How it works</a></li>
+      <li><a href="#signal"><span class="n">B</span>The signal on the jack</a></li>
+      <li><a href="#supplies"><span class="n">C</span>Supplies and cost</a></li>
+      <li><a href="#print"><span class="n">1</span>Order the printed parts</a></li>
+      <li><a href="#dryfit"><span class="n">2</span>Dry-fit the mold</a></li>
+      <li><a href="#assemble"><span class="n">3</span>Release agent, then close the mold</a></li>
+      <li><a href="#mix"><span class="n">4</span>Mix the silicone</a></li>
+      <li><a href="#pour"><span class="n">5</span>Pour</a></li>
+      <li><a href="#demold"><span class="n">6</span>Cure and open the mold</a></li>
+      <li><a href="#corepull"><span class="n">7</span>Pull the core</a></li>
+      <li><a href="#plug"><span class="n">8</span>Trim, plug and connect the tube</a></li>
+      <li><a href="#paint"><span class="n">9</span>Paint it</a></li>
+      <li><a href="#airunit"><span class="n">10</span>Build the air unit</a></li>
+      <li><a href="#wiring"><span class="n">11</span>Wire the controller</a></li>
+      <li><a href="#firmware"><span class="n">12</span>Flash the firmware</a></li>
+      <li><a href="#calibrate"><span class="n">13</span>Calibrate</a></li>
+      <li><a href="#play"><span class="n">14</span>Send it a heartbeat</a></li>
+      <li><a href="#trouble"><span class="n">D</span>If something goes wrong</a></li>
+      <li><a href="#checked"><span class="n">E</span>What has been checked</a></li>
+      <li><a href="#files"><span class="n">F</span>Files, resizing and licence</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section class="block" id="how" data-view="overview">
+  <p class="kicker">How it works</p>
+  <h2>A hollow heart on a sealed column of air</h2>
+  <p>The heart is one piece of soft silicone with an air chamber inside. A thin tube leaves through the aorta, dressed as a vessel, and runs 1.5 to 2&nbsp;m to a syringe hidden in a box. The air in the chamber, the tube and the syringe is sealed in.</p>
+  <p>A servo pushes the syringe's plunger. The air has nowhere to go but into the chamber, so the heart swells by 25 to 40&nbsp;mL and its wall tightens under your fingers. When the plunger returns, the heart relaxes. Because the volume really changes, it reads as a beat and not as a buzz.</p>
+  <ul>
+    <li>Nothing rigid, warm or noisy is inside the heart, so people can squeeze it and pass it around.</li>
+    <li>The servo, the syringe and the electronics sit out of sight at the far end of the tube.</li>
+    <li>A small controller listens to ordinary audio and moves the servo to match its loudness.</li>
+  </ul>
+  <button class="see" data-view="overview">Show the whole system in 3D</button>
+</section>
+
+<section class="block" id="inside" data-view="inside">
+  <p class="kicker">How it works</p>
+  <h2>Inside the heart</h2>
+  <p>The outside is a real adult heart at 1:1, taken from an anatomical scan, with the coronary vessels standing out on the surface. Inside is a smooth spindle-shaped chamber that follows the long axis of the heart and sits a little toward the front wall, where the beat shows best.</p>
+  <div class="tablewrap"><table>
+    <tr><td class="k">Outside volume</td><td>692 mL</td></tr>
+    <tr><td class="k">Air chamber</td><td>180 mL</td></tr>
+    <tr><td class="k">Silicone</td><td>511 mL, about 550 g of Ecoflex 00-50</td></tr>
+    <tr><td class="k">Thinnest wall</td><td>12.3 mm around the chamber, 4.9 mm around the aortic opening</td></tr>
+    <tr><td class="k">Swell per beat</td><td>25 to 40 mL, 4 to 6 % of the volume, at a few kPa (calculated)</td></tr>
+  </table></div>
+  <p>The wall is thick on purpose. A thin balloon would feel like a balloon. Twelve millimetres of very soft silicone feels like muscle, survives handling, and still moves a millimetre or two at the surface.</p>
+  <div class="callout"><b>About the 3D view</b>The beat is drawn three times larger than life so that you can see it. Use <em>Cut</em> under the model to slice any view, <em>Explode</em> to pull the parts apart, and <em>Parts</em> to hide groups.</div>
+</section>
+
+<section class="block" id="signal" data-view="signal">
+  <p class="kicker">How it works</p>
+  <h2>The signal on the jack</h2>
+  <p>The input is a normal 3.5&nbsp;mm stereo audio jack. Each heartbeat is a burst of tone, and the heart follows the loudness of that burst.</p>
+  <div class="tablewrap"><table>
+    <tr><th>You send</th><th>The heart does</th></tr>
+    <tr><td class="k">Burst amplitude</td><td>Strength: how far it swells</td></tr>
+    <tr><td class="k">Burst length</td><td>Duration: how long it stays swollen</td></tr>
+    <tr><td class="k">Burst rate</td><td>Frequency: the heart rate</td></tr>
+  </table></div>
+
+  <div class="lab" id="lab">
+    <canvas id="scope" aria-label="Scrolling plot of the signal and the plunger stroke"></canvas>
+    <div class="rows">
+      <label for="lab-strength">Strength <output id="lab-strength-out"></output><input type="range" id="lab-strength" min="0.1" max="1" step="0.01"></label>
+      <label for="lab-dur">Duration <output id="lab-dur-out"></output><input type="range" id="lab-dur" min="60" max="600" step="10"></label>
+      <label for="lab-bpm">Rate <output id="lab-bpm-out"></output><input type="range" id="lab-bpm" min="30" max="180" step="1"></label>
+    </div>
+    <div class="presets">
+      <button class="btn small" data-preset="resting">Resting, 60</button>
+      <button class="btn small" data-preset="racing">Racing, 120</button>
+      <button class="btn small" data-preset="lubdub">Lub-dub, 72</button>
+      <label class="chk" for="lab-lubdub"><input type="checkbox" id="lab-lubdub"> two bursts per beat</label>
+    </div>
+    <div class="out">
+      <button class="btn small" id="lab-sound">Play the signal</button>
+      <button class="btn small" data-file="this-signal.wav" data-as="heartbeat.wav">Save this signal, 30 s (.wav)</button>
+      <span class="note">The 3D model follows these sliders.</span>
+    </div>
+  </div>
+  <p class="save-msg" role="status"></p>
+
+  <p>The plot and the 3D model use the same rules as the firmware: a 5&nbsp;% noise gate, then limits on how fast the plunger may move.</p>
+  <div class="tablewrap"><table>
+    <tr><td class="k">Connector</td><td>3.5 mm stereo jack. Left and right are added together, so a mono file is fine.</td></tr>
+    <tr><td class="k">Tone</td><td>Any pitch from 100 Hz to 1 kHz. The examples use 220 Hz.</td></tr>
+    <tr><td class="k">Level</td><td>1.0 V peak means 100 % strength. The <code>level</code> command changes that. Most phones reach 1 V below full volume.</td></tr>
+    <tr><td class="k">Response</td><td>The plunger starts moving within about 10 ms. A full squeeze takes the servo 0.2 to 0.3 s; weaker beats are quicker.</td></tr>
+    <tr><td class="k">Safety</td><td>A tone held longer than 3 s is treated as a fault and released.</td></tr>
+  </table></div>
+  <div class="callout"><b>Why a tone and not a voltage</b>Audio outputs block steady voltages, so a phone cannot hold a level. It can hold the loudness of a tone for as long as you like, and that is what the controller measures.</div>
+</section>
+
+<!-- ============================ SUPPLIES ============================ -->
+<section class="block" id="supplies" data-view="supplies">
+  <p class="kicker">Supplies</p>
+  <h2>What to buy</h2>
+  <p>Everything except the four printed parts is off the shelf. Budget $250 to $425 with the cheaper kind of 3D printing, before tax and shipping on the bought parts.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Group</th><th class="num">USD</th><th>What it rests on</th></tr>
+    <tr><td class="k">Silicone and casting</td><td class="num">125–155</td><td>Ecoflex kit 40–55, Sil-Poxy 3 oz 34–52, Ease Release about 21, pigment about 19, screws and zip ties about 10 (my estimate)</td></tr>
+    <tr><td class="k">Air unit</td><td class="num">50–85</td><td>Servo 16–28 from listings. Syringes, tubing, bracket, pushrod, clamps and grease are my estimates.</td></tr>
+    <tr><td class="k">Electronics</td><td class="num">27–45</td><td>Pico H about 5, 5 V 5 A supply 6.50–15. Jack, small components, board and cables are my estimates.</td></tr>
+    <tr><td class="k">Printing, FDM</td><td class="num">45–140</td><td>About 470 g of PLA at typical service rates of $0.05–0.15 per gram plus setup and shipping. This is not a quote.</td></tr>
+  </table></div>
+  <p class="note">Prices come from retail listings checked in December 2026: <a target="_blank" rel="noopener" href="https://www.amazon.com/-/es/Smooth-Ecoflex-Platinum-Silicone-libras/dp/B00GJ80HIC">Ecoflex 00-50</a>, <a target="_blank" rel="noopener" href="https://douglasandsturgess.com/products/sil-poxy-3-oz-tube">Sil-Poxy</a>, <a target="_blank" rel="noopener" href="https://sculpturesupply.com/collections/smooth-on-inc">Ease Release and Silc Pig</a>, <a target="_blank" rel="noopener" href="https://www.makerfocus.com/products/digital-servo-25kg">DS3225 servo</a>, <a target="_blank" rel="noopener" href="https://www.sparkfun.com/raspberry-pi-pico-h.html">Pico H</a>, <a target="_blank" rel="noopener" href="https://www.waveshare.com/product/raspberry-pi/boards-kits/cm5/psu-5v5a-5.5-2.1.htm">5 V 5 A supply</a>, <a target="_blank" rel="noopener" href="https://3dprinting.com/how-much-does-3d-printing-cost/">printing rates</a>. I found no price for a 150 mL catheter-tip syringe, so that line is a guess.</p>
+
+  <h3>For the heart</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Item</th><th class="num">Qty</th><th>Notes</th></tr>
+    <tr><td>Smooth-On Ecoflex 00-50, 2 lb trial kit</td><td class="num">1</td><td>The heart takes about 550 g and you mix 580 g. A second attempt needs a second kit.</td></tr>
+    <tr><td>Silicone pigment, red (Silc Pig), plus a little blue or brown</td><td class="num">1 set</td><td>A small amount tints the whole pour.</td></tr>
+    <tr><td>Mold release (Ease Release 200 or similar)</td><td class="num">1</td><td></td></tr>
+    <tr><td>Sil-Poxy silicone adhesive</td><td class="num">1 tube</td><td>Glues the plug into the aorta. Ordinary glues do not hold on silicone.</td></tr>
+    <tr><td>M4 × 16 mm screws with nuts</td><td class="num">10</td><td>Mold flange.</td></tr>
+    <tr><td>M4 × 50 mm screw with nut</td><td class="num">1</td><td>Locks the core in the mold and later serves as a pull handle.</td></tr>
+    <tr><td>Zip ties, about 4 mm wide</td><td class="num">4</td><td>Aorta, and both ends of the tube.</td></tr>
+    <tr><td>Nitrile gloves, mixing cups, stir sticks, kitchen scale, small funnel</td><td class="num"></td><td>Not latex gloves: latex stops this silicone from curing.</td></tr>
+    <tr><td>Optional: Psycho Paint and pigments</td><td class="num"></td><td>For painting vessels and fat after casting.</td></tr>
+  </table></div>
+
+  <h3>For the air unit</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Item</th><th class="num">Qty</th><th>Notes</th></tr>
+    <tr><td>150 mL catheter-tip syringe</td><td class="num">2</td><td>Catheter tip, not Luer: a Luer bore is too narrow. One is a spare.</td></tr>
+    <tr><td>Silicone grease</td><td class="num">1</td><td>For the plunger seal.</td></tr>
+    <tr><td>Silicone tubing, 6 mm inside diameter, wall 1.5 mm or more</td><td class="num">2 m</td><td>Dark red looks like a vessel. A thin wall kinks and swells.</td></tr>
+    <tr><td>Standard-size digital servo, 20 kg·cm or more, rated for 5 V</td><td class="num">1</td><td>For example DS3225: 0.15 s per 60° at 5 V.</td></tr>
+    <tr><td>Metal servo horn with a hole about 35 mm from the centre</td><td class="num">1</td><td>Often included with the servo.</td></tr>
+    <tr><td>Servo mounting bracket</td><td class="num">1</td><td>Any bracket that holds the servo on its side.</td></tr>
+    <tr><td>M3 pushrod with two ball links, about 100 mm</td><td class="num">1</td><td>Joins the horn to the plunger.</td></tr>
+    <tr><td>Pipe clamps for the barrel, about 45 mm</td><td class="num">2</td><td></td></tr>
+    <tr><td>Board, about 450 × 150 mm, and two wood blocks about 30 mm high</td><td class="num">1</td><td>Everything screws to the board. The blocks raise the syringe.</td></tr>
+    <tr><td>Optional: airline T-piece and valve</td><td class="num">1</td><td>Lets you reset the air without pulling the tube off.</td></tr>
+  </table></div>
+
+  <h3>For the controller</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Item</th><th class="num">Qty</th><th>Notes</th></tr>
+    <tr><td>Raspberry Pi Pico with headers, or Pico 2</td><td class="num">1</td><td></td></tr>
+    <tr><td>3.5 mm stereo jack</td><td class="num">1</td><td></td></tr>
+    <tr><td>Resistors, 10 kΩ and 100 kΩ</td><td class="num">2 each</td><td></td></tr>
+    <tr><td>Capacitor, 1 µF, ceramic or film</td><td class="num">1</td><td></td></tr>
+    <tr><td>Capacitor, 1000 µF, 10 V or more</td><td class="num">1</td><td>Across the servo supply.</td></tr>
+    <tr><td>Schottky diode 1N5817</td><td class="num">1</td><td></td></tr>
+    <tr><td>5 V, 5 A power supply with a barrel-jack adapter</td><td class="num">1</td><td>Never more than 5.5 V.</td></tr>
+    <tr><td>Perfboard, hook-up wire, 3.5 mm audio cable, USB cable</td><td class="num"></td><td></td></tr>
+  </table></div>
+  <button class="see" data-view="supplies">Show every part, exploded</button>
+</section>
+
+<!-- ============================ STEPS ============================ -->
+<section class="block" id="print" data-view="print">
+  <p class="kicker">Step 1</p>
+  <h2>Order the printed parts</h2>
+  <p>Four parts are printed: the two halves of the mold, the core that forms the air chamber, and a small plug for the aorta. Units are millimetres.</p>
+  <div class="tablewrap"><table>
+    <tr><th>File</th><th class="num">Size, mm</th><th class="num">cm³</th><th>What it is</th></tr>
+    <tr><td><code>mold_anterior.stl</code></td><td class="num">146 × 63 × 189</td><td class="num">160</td><td>Front half of the mold</td></tr>
+    <tr><td><code>mold_posterior.stl</code></td><td class="num">145 × 59 × 188</td><td class="num">151</td><td>Back half, with the clamp for the core and the pour opening</td></tr>
+    <tr><td><code>core.stl</code></td><td class="num">79 × 66 × 171</td><td class="num">60</td><td>Hollow core with its shaft</td></tr>
+    <tr><td><code>aortic_plug.stl</code></td><td class="num">24 × 24 × 31</td><td class="num">6</td><td>Barbed plug with a hose barb for the tube</td></tr>
+  </table></div>
+  <div class="filerow">
+    <button class="btn primary" data-bundle="print" data-zip="alans-heart-printed-parts.zip">All four STL files (.zip)</button>
+    <button class="btn small" data-file="mold_anterior.stl">mold_anterior.stl</button>
+    <button class="btn small" data-file="mold_posterior.stl">mold_posterior.stl</button>
+    <button class="btn small" data-file="core.stl">core.stl</button>
+    <button class="btn small" data-file="aortic_plug.stl">aortic_plug.stl</button>
+  </div>
+  <p class="save-msg" role="status"></p>
+  <p>Upload the files to an online service such as Craftcloud, JLC3DP or Xometry to compare prices and delivery.</p>
+  <ul>
+    <li><strong>Cheapest:</strong> FDM in PLA or PETG, 0.2 mm layers, 3 or more walls. Ask for the mold halves to be printed with the cavity facing up, so the supports end up on the outside.</li>
+    <li><strong>Smoother:</strong> MJF or SLS nylon (PA12). Expect to pay several times more.</li>
+    <li><strong>Avoid bare SLA resin.</strong> Uncured resin can stop platinum silicone from curing. If you use resin, post-cure it fully and seal it with clear acrylic.</li>
+  </ul>
+  <div class="callout"><b>About these files</b>The copies stored in this page are simplified to about 129,000 triangles per mold half so that the page stays small. They stay within 0.03 mm of the full-resolution files, which is far below what a printer resolves.</div>
+</section>
+
+<section class="block" id="dryfit" data-view="dryfit">
+  <p class="kicker">Step 2</p>
+  <h2>Dry-fit the mold</h2>
+  <p>Assemble everything once without silicone. It is the only chance to fix a tight fit.</p>
+  <ol class="do">
+    <li>Lay the core in the back half. Its shaft drops into the half-round seat of the clamp block at the top, and the flat on the shaft faces forward.</li>
+    <li>Close the front half over it. Three round bumps on the back half find their sockets.</li>
+    <li>Push the M4 × 50 screw through the clamp block and the shaft, and add the nut. The core now cannot turn, rise or sink.</li>
+    <li>Fit a few flange screws and look along the seam. The halves should meet with no gap.</li>
+  </ol>
+  <p>Printed holes are often tight. Open the screw holes with a 4.5 mm drill and sand the shaft seat until the core goes in without force.</p>
+  <div class="callout"><b>Smoother skin</b>On an FDM print the layer lines transfer to the silicone as a faint texture. Sand the cavity lightly and give it one coat of clear acrylic now, then let it dry completely.</div>
+  <button class="see">Replay the fit in 3D</button>
+</section>
+
+<section class="block" id="assemble" data-view="assemble">
+  <p class="kicker">Step 3</p>
+  <h2>Release agent, then close the mold</h2>
+  <ol class="do">
+    <li>Take the mold apart. Coat the cavity of both halves, the whole core including its shaft, and the flange faces with mold release. Let it dry as the can says.</li>
+    <li>Reassemble: core in the back half, front half on, cross screw through the clamp.</li>
+    <li>Fit all 10 M4 × 16 screws around the flange and tighten them evenly, a little at a time.</li>
+    <li>Run tape or a bead of hot glue along the outside of the seam.</li>
+    <li>Find the 2.5 mm vent hole on top of the front half, beside the clamp block. Stick a strip of tape down the outside face of the flange below it. The wall there is only about 0.6 mm thick.</li>
+    <li>Stand the mold on its foot, on a tray, on a level surface.</li>
+  </ol>
+  <div class="filerow"><button class="see" data-view="assemble">Show the screws</button><button class="see" data-view="vent">Show the vent</button></div>
+</section>
+
+<section class="block" id="mix" data-view="mix">
+  <p class="kicker">Step 4</p>
+  <h2>Mix the silicone</h2>
+  <p>Ecoflex 00-50 gives you about 18 minutes from the moment the two parts meet. Have the mold closed and standing before you start.</p>
+  <ol class="do">
+    <li>Stir each bottle, part B especially.</li>
+    <li>Weigh 290 g of part A and 290 g of part B.</li>
+    <li>Stir the red pigment into one part until the colour is even. Start with about 1 g. Smooth-On's limit is 3 % of the total weight.</li>
+    <li>Combine the two parts and mix for 3 minutes. Scrape the sides and the bottom of the cup several times.</li>
+  </ol>
+  <div class="callout warn"><b>Things that stop the cure</b>Latex gloves, sulphur clay, tin-cure silicone residue and uncured printing resin all leave platinum silicone sticky for ever. Wear nitrile gloves and use clean cups.</div>
+</section>
+
+<section class="block" id="pour" data-view="pour">
+  <p class="kicker">Step 5</p>
+  <h2>Pour</h2>
+  <p>Two openings show at the top of the mold. The ring around the core shaft is the top of the aorta. The round opening beside it, on the back half, is the vena cava: pour there. The clamp block is cut away above it so you have a clear path.</p>
+  <ol class="do">
+    <li>Pour in a thin stream into the vena cava opening. It is about 14 mm across, so a small funnel helps. A thin stream breaks bubbles on the way in.</li>
+    <li>Keep silicone out of the hollow core shaft.</li>
+    <li>The silicone fills the mold from the bottom and pushes the air out through the ring around the shaft.</li>
+    <li>Stop when the silicone reaches the rim around the shaft. Tap the mold, wait 10 minutes for bubbles to rise, and top up.</li>
+  </ol>
+  <p>One pocket near the top of the cavity would trap air. A 2.5 mm vent runs from it straight up through the front half to the top of the mold. Its opening is above the fill line, so leave it open: silicone rises a little way into it and stops.</p>
+  <div class="filerow"><button class="see" data-view="pour">Replay the pour</button><button class="see" data-view="vent">Show me the vent</button><button class="see" data-view="mix">Show the openings from above</button></div>
+</section>
+
+<section class="block" id="demold" data-view="demold">
+  <p class="kicker">Step 6</p>
+  <h2>Cure and open the mold</h2>
+  <ol class="do">
+    <li>Leave it for at least 4 hours at room temperature. A cold room takes longer.</li>
+    <li>Remove the tape, the 10 flange screws and the cross screw.</li>
+    <li>Work the halves apart by hand. The heart comes out with the core still inside.</li>
+    <li>Trim the thin flash along the seam with small scissors, and cut off the thin pin of silicone left by the vent.</li>
+  </ol>
+  <button class="see">Replay the opening</button>
+</section>
+
+<section class="block" id="corepull" data-view="corepull">
+  <p class="kicker">Step 7</p>
+  <h2>Pull the core</h2>
+  <p>The core is wider than the opening it leaves through. The silicone stretches to let it pass, then springs back.</p>
+  <ol class="do">
+    <li>Put the M4 × 50 screw back through the hole in the shaft. It is your handle.</li>
+    <li>Work soapy water between the core and the silicone, all the way round.</li>
+    <li>Hold the heart, stretch the aorta open with your fingers, and pull the core straight out with a slow twist.</li>
+  </ol>
+  <p>The opening has to stretch to about 2.7 times its size. Ecoflex 00-50 breaks at about 10 times, so this is well inside what it tolerates.</p>
+  <div class="callout"><b>If it will not come out</b>Cut a slit about 50 mm long down the back of the heart, remove the core through it, and glue the slit shut with Sil-Poxy. The back is the side nobody looks at.</div>
+  <button class="see">Replay the pull</button>
+</section>
+
+<section class="block" id="plug" data-view="plug">
+  <p class="kicker">Step 8</p>
+  <h2>Trim, plug and connect the tube</h2>
+  <ol class="do">
+    <li>Rinse the soap out of the chamber and let the heart dry completely.</li>
+    <li>Cut the rim of the aorta flat if it is ragged. Trim the vena cava stub to the length you like. It is solid silicone left by the pour.</li>
+    <li>Push the tube about 15 mm onto the plug's hose barb and close a zip tie around it.</li>
+    <li>Coat the ribs of the plug with Sil-Poxy and push it into the aorta, hose barb outward, until its shoulder sits about 4 mm below the rim.</li>
+    <li>Close a zip tie around the outside of the aorta, over the groove in the plug, about 13 mm below the rim.</li>
+    <li>Leave it for 24 hours.</li>
+  </ol>
+  <div class="callout"><b>Leak test</b>Block the far end of the tube, hold the heart under water and squeeze. A line of bubbles shows a leak. Dry it and add Sil-Poxy there.</div>
+  <button class="see">Replay the plug going in</button>
+</section>
+
+<section class="block" id="paint" data-view="paint">
+  <p class="kicker">Step 9 · optional</p>
+  <h2>Paint it</h2>
+  <p>The cast comes out in one colour with the vessels in relief. Paint makes it look alive.</p>
+  <ul>
+    <li>Use a silicone paint base such as Psycho Paint mixed with silicone pigment. Ordinary acrylic peels off silicone.</li>
+    <li>Follow the raised vessels: arteries red, veins blue. Dab pale yellow along the grooves for fat.</li>
+    <li>Finish with a thin gloss coat of the same paint base so the surface looks wet.</li>
+  </ul>
+</section>
+
+<section class="block" id="airunit" data-view="airunit">
+  <p class="kicker">Step 10</p>
+  <h2>Build the air unit</h2>
+  <p>The servo swings a horn, a pushrod turns that swing into a straight push, and the plunger moves the air. Syringes and servos differ, so the model shows typical sizes. Lay out your own parts on the board before drilling.</p>
+  <ol class="do">
+    <li>Grease the plunger seal lightly and work the plunger until it slides smoothly.</li>
+    <li>Screw the servo to one end of the board, lying on its side, with its shaft pointing across the board.</li>
+    <li>Fit the horn so that it points straight up at the middle of its travel. Step 13 sets this exactly once the servo has power.</li>
+    <li>Measure how high the horn's 35 mm hole is above the board. In the model it is 51 mm.</li>
+    <li>Cut two blocks that bring the centre line of the syringe to that height. In the model they are 29 mm tall.</li>
+    <li>Strap the barrel onto the blocks with the pipe clamps. The tip points away from the servo and the plunger lines up with the horn.</li>
+    <li>Drill a 3 mm hole in the centre of the plunger's thumb plate and bolt one ball link to it. Bolt the other to the horn's 35 mm hole.</li>
+    <li>Slide the barrel along the blocks until the seal sits at the 100 mL mark while the horn leans about 40° away from the syringe. Tighten the clamps.</li>
+    <li>Push the tube onto the syringe tip and zip-tie it. Fit the optional T-piece and valve here.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <tr><td class="k">Stroke</td><td>45 mm for a horn swing of 80° at 35 mm radius</td></tr>
+    <tr><td class="k">Air moved</td><td>About 56 mL with a 40 mm bore. A 150 mL syringe moves roughly 12 mL per centimetre: measure yours.</td></tr>
+    <tr><td class="k">Force to spare</td><td>A 20 kg·cm servo pushes about 55 N at 35 mm. The air needs about 6 N plus seal friction.</td></tr>
+  </table></div>
+  <button class="see">Show the air unit</button>
+</section>
+
+<section class="block" id="wiring" data-view="wiring">
+  <p class="kicker">Step 11</p>
+  <h2>Wire the controller</h2>
+  <p>Solder the circuit on a small perfboard. Keep the audio wiring short and away from the servo lead.</p>
+  <figure>
+    <div class="figwrap">
+    <svg viewBox="0 0 600 452" role="img" aria-label="Wiring diagram: a 5 volt supply feeds the servo directly and the Pico through a diode; the audio jack reaches the Pico's analog input through two resistors and a capacitor.">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <rect x="16" y="38" width="100" height="94" rx="6"/>
+        <path d="M116 65H490M116 105H490"/>
+        <path d="M190 65v15m-11 0h22m-22 10h22m-11 0v15"/>
+        <path d="M335 65v10m-10 0h20l-10 16zm0 16h20m-10 0v8a6 6 0 0 1 0 12v39"/>
+        <path d="M400 105v45"/>
+        <rect x="290" y="150" width="150" height="232" rx="8"/>
+        <rect x="490" y="38" width="100" height="134" rx="6"/>
+        <path d="M440 210h25v-65h25"/>
+        <rect x="16" y="232" width="90" height="126" rx="6"/>
+        <path d="M106 335h12v67h134v-66"/>
+        <rect x="244" y="214" width="16" height="36"/><rect x="244" y="300" width="16" height="36"/>
+        <path d="M252 214v-18h38M252 352h38"/>
+        <path d="M365 382v28h22l20-9m4 9h26m0-9v18m6-14v10m6-7v4"/>
+      </g>
+      <g fill="none" stroke="var(--artery)" stroke-width="2" stroke-linejoin="round">
+        <path d="M106 255h18m40 0h26v40h-26m-40 0h-18"/>
+        <rect x="124" y="248" width="40" height="14"/><rect x="124" y="288" width="40" height="14"/>
+        <path d="M190 275h18m0-11v22m8-22v22m0-11h74"/>
+        <path d="M252 250v50"/>
+      </g>
+      <g fill="currentColor" stroke="none">
+        <circle cx="190" cy="65" r="3.2"/><circle cx="190" cy="105" r="3.2"/><circle cx="335" cy="65" r="3.2"/><circle cx="400" cy="105" r="3.2"/>
+        <circle cx="252" cy="352" r="3.2"/>
+      </g>
+      <g fill="var(--artery)" stroke="none"><circle cx="190" cy="275" r="3.2"/><circle cx="252" cy="275" r="3.2"/></g>
+      <g fill="currentColor" stroke="none" font-size="12" font-family="inherit">
+        <text x="66" y="80" text-anchor="middle" font-weight="600">5 V, 5 A</text><text x="66" y="96" text-anchor="middle">supply</text>
+        <text x="122" y="59">+5 V</text><text x="122" y="121">GND</text>
+        <text x="206" y="89">1000 µF</text>
+        <text x="352" y="86">1N5817</text>
+        <text x="365" y="262" text-anchor="middle" font-weight="600" font-size="13">Raspberry Pi Pico</text>
+        <text x="335" y="168" text-anchor="middle">VSYS · 39</text><text x="400" y="168" text-anchor="middle">GND · 38</text>
+        <text x="298" y="200">3V3 OUT · 36</text><text x="298" y="294">GP26 / ADC0 · 31</text><text x="298" y="356">AGND · 33</text>
+        <text x="432" y="214" text-anchor="end">GP16 · 21</text>
+        <text x="365" y="374" text-anchor="middle">GP14 · 19</text>
+        <text x="540" y="26" text-anchor="middle" font-weight="600">Servo</text>
+        <text x="498" y="69">red: +5 V</text><text x="498" y="109">brown: GND</text><text x="498" y="149">orange: signal</text>
+        <text x="61" y="226" text-anchor="middle" font-weight="600">3.5 mm jack</text>
+        <text x="100" y="259" text-anchor="end">tip (L)</text><text x="100" y="299" text-anchor="end">ring (R)</text><text x="100" y="339" text-anchor="end">sleeve</text>
+        <text x="144" y="242" text-anchor="middle">10 kΩ</text><text x="144" y="318" text-anchor="middle">10 kΩ</text>
+        <text x="212" y="256" text-anchor="middle">1 µF</text>
+        <text x="238" y="208" text-anchor="end">100 kΩ</text><text x="238" y="332" text-anchor="end">100 kΩ</text>
+        <text x="365" y="440" text-anchor="middle">optional switch to GND: demo beat</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Power is drawn in the text colour and the audio path in red. Numbers after the dot are the Pico's physical pin numbers. Lines that cross without a dot are not joined.</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <tr><th>From</th><th>To</th><th>Through</th></tr>
+    <tr><td>Supply +5 V</td><td>Servo red wire</td><td>Direct. 1000 µF from here to ground, stripe to ground.</td></tr>
+    <tr><td>Supply +5 V</td><td>Pico VSYS, pin 39</td><td>1N5817, stripe toward the Pico</td></tr>
+    <tr><td>Supply ground</td><td>Servo brown wire and Pico GND, pin 38</td><td>Direct</td></tr>
+    <tr><td>Pico GP16, pin 21</td><td>Servo orange wire</td><td>Direct</td></tr>
+    <tr><td>Jack tip and ring</td><td>Pico GP26, pin 31</td><td>10 kΩ from each, joined, then 1 µF in series</td></tr>
+    <tr><td>Pico GP26, pin 31</td><td>3V3 OUT, pin 36, and AGND, pin 33</td><td>100 kΩ to each. This holds the input at half supply.</td></tr>
+    <tr><td>Jack sleeve</td><td>Pico AGND, pin 33</td><td>Direct</td></tr>
+    <tr><td>Pico GP14, pin 19</td><td>Ground</td><td>Optional switch. Closed, it runs a 60-per-minute demo beat with no signal.</td></tr>
+  </table></div>
+  <div class="callout warn"><b>Supply voltage</b>Use 5 V. The Pico's VSYS pin allows 5.5 V at most. The diode lets you plug in USB while the supply is on.</div>
+</section>
+
+<section class="block" id="firmware" data-view="firmware">
+  <p class="kicker">Step 12</p>
+  <h2>Flash the firmware</h2>
+  <ol class="do">
+    <li>Install the Arduino IDE. In its settings, add this address under <em>Additional boards manager URLs</em>, then install <em>Raspberry Pi Pico/RP2040/RP2350</em> by Earle F. Philhower III from the Boards Manager.
+      <pre id="board-url"><code>https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json</code></pre>
+      <button class="btn small" data-copy="#board-url" data-label="Copy the address">Copy the address</button></li>
+    <li>Download the firmware and unzip it. Keep both files together in a folder named <code>heart_controller</code>.</li>
+    <li>Open <code>heart_controller.ino</code> and choose the board <em>Raspberry Pi Pico</em>.</li>
+    <li>Hold the BOOTSEL button on the Pico while you plug in USB, then press Upload.</li>
+    <li>Open the Serial Monitor at 115200 baud with <em>Newline</em> line endings and type <code>help</code>.</li>
+  </ol>
+  <div class="filerow">
+    <button class="btn primary" data-bundle="firmware" data-zip="alans-heart-firmware.zip">Firmware (.zip)</button>
+    <button class="btn small" data-file="firmware/heart_controller/heart_controller.ino">heart_controller.ino</button>
+    <button class="btn small" data-file="firmware/heart_controller/beat_core.h">beat_core.h</button>
+  </div>
+  <p class="save-msg" role="status"></p>
+  <details class="code"><summary>heart_controller.ino <span>the sketch: pins, settings, serial commands</span></summary><pre><code data-code="firmware/heart_controller/heart_controller.ino"></code></pre></details>
+  <details class="code"><summary>beat_core.h <span>turns the audio into a plunger position</span></summary><pre><code data-code="firmware/heart_controller/beat_core.h"></code></pre></details>
+  <h3>Serial commands</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>rest 1500</code></td><td>Servo pulse, in microseconds, with the heart relaxed (500 to 2500)</td></tr>
+    <tr><td><code>full 1700</code></td><td>Servo pulse at 100 % strength</td></tr>
+    <tr><td><code>level 1.0</code></td><td>Peak signal voltage that means 100 % strength</td></tr>
+    <tr><td><code>gate 0.05</code></td><td>Signal below this fraction counts as silence</td></tr>
+    <tr><td><code>gamma 1</code></td><td>1 is linear. Above 1 softens weak beats.</td></tr>
+    <tr><td><code>attack 14</code> · <code>release 7</code></td><td>Fastest squeeze and fastest relaxation, in full strokes per second</td></tr>
+    <tr><td><code>beat 0.8 250</code></td><td>One test beat: strength 0 to 1, length in ms</td></tr>
+    <tr><td><code>demo 1</code> · <code>demo 0</code></td><td>Built-in 60-per-minute beat on or off</td></tr>
+    <tr><td><code>monitor 1</code></td><td>Streams signal level and position, for the Serial Plotter</td></tr>
+    <tr><td><code>show</code> · <code>save</code> · <code>defaults</code></td><td>Print the settings, store them in the Pico, or restore the defaults</td></tr>
+  </table></div>
+</section>
+
+<section class="block" id="calibrate" data-view="calibrate">
+  <p class="kicker">Step 13</p>
+  <h2>Calibrate</h2>
+  <p>Two numbers set the stroke: <code>rest</code> is the servo position with the heart relaxed and <code>full</code> is the position at 100 % strength. Start with the tube off the syringe.</p>
+  <ol class="do">
+    <li><strong>Centre the horn.</strong> Type <code>rest 1500</code>. Lift the horn off its spline and push it back on pointing straight up.</li>
+    <li><strong>Set rest.</strong> Change <code>rest</code> in steps of 50 until the seal sits near the 100 mL mark, with the horn leaning away from the syringe.</li>
+    <li><strong>Find the direction.</strong> <code>full</code> starts only 200 µs from <code>rest</code> on purpose. Type <code>beat 1 300</code>. If the plunger moves out instead of in, set <code>full</code> on the other side of <code>rest</code>.</li>
+    <li><strong>Connect the tube</strong> with the servo at rest. This fixes the relaxed volume.</li>
+    <li><strong>Widen the stroke.</strong> Move <code>full</code> away from <code>rest</code> in steps of 50 and fire test beats until the swell looks right. Expect to end 400 to 900 µs apart, depending on the servo. Stop well before the heart balloons.</li>
+    <li><strong>Set the signal level.</strong> Type <code>monitor 1</code>, play the calibration signal from step 14, and raise the player's volume until <code>level</code> peaks near 1.00. If the player cannot reach that, type <code>level 0.5</code>.</li>
+    <li>Type <code>save</code>.</li>
+  </ol>
+  <div class="callout"><b>Shrink instead of swell</b>A real heart gets smaller when it beats. To copy that, connect the tube with the plunger pushed in and swap the <code>rest</code> and <code>full</code> numbers. The heart then rests slightly inflated and draws in on each beat.</div>
+</section>
+
+<section class="block" id="play" data-view="play">
+  <p class="kicker">Step 14</p>
+  <h2>Send it a heartbeat</h2>
+  <p>Plug a phone, laptop or audio player into the jack and play a signal file. Set the volume once with the calibration file and leave it there, because volume scales the strength.</p>
+  <div class="filerow">
+    <button class="btn primary" data-bundle="signals" data-zip="alans-heart-signals.zip">Four example signals (.zip)</button>
+    <a class="btn small" href="#signal">Make your own in the signal lab</a>
+  </div>
+  <p class="save-msg" role="status"></p>
+  <div class="tablewrap"><table>
+    <tr><th>File</th><th>Beat</th></tr>
+    <tr><td><code>calibration.wav</code></td><td>Full-strength bursts once a second, for setting the volume</td></tr>
+    <tr><td><code>resting_60bpm.wav</code></td><td>60 per minute, 70 % strength, 280 ms</td></tr>
+    <tr><td><code>racing_120bpm.wav</code></td><td>120 per minute, full strength, 180 ms</td></tr>
+    <tr><td><code>lubdub_72bpm.wav</code></td><td>72 per minute, a strong long burst followed by a weaker short one</td></tr>
+  </table></div>
+  <p>For anything longer or more varied, the Python tool writes signals from the command line, including a list of beats with a time, strength and length for each.</p>
+  <pre><code>python3 make_beats.py --bpm 60 --strength 0.7 --duration 280 --seconds 60 -o resting.wav
+python3 make_beats.py --lubdub --bpm 72 -o lubdub.wav
+python3 make_beats.py --pattern beats.csv -o custom.wav   # rows: time_s,strength,duration_ms</code></pre>
+  <div class="filerow" style="margin-top:12px"><button class="btn small" data-file="tools/make_beats.py">make_beats.py</button></div>
+  <p>Any audio works as long as it arrives in bursts: a recording of a real heartbeat drives the heart too, though less precisely than a clean tone.</p>
+</section>
+
+<!-- ============================ REFERENCE ============================ -->
+<section class="block" id="trouble" data-view="inside">
+  <p class="kicker">Reference</p>
+  <h2>If something goes wrong</h2>
+  <div class="tablewrap"><table>
+    <tr><th>What you see</th><th>Likely cause and fix</th></tr>
+    <tr><td>The silicone stays sticky</td><td>Something stopped the cure: latex, resin, sulphur clay, or an uneven mix. It will not recover. Clean the mold and pour again.</td></tr>
+    <tr><td>Bubbles on the skin</td><td>Pour slower and thinner, tap the mold longer, or brush a thin first coat into the cavity before closing it.</td></tr>
+    <tr><td>The heart barely moves</td><td>Widen the stroke with <code>full</code>. Then look for leaks at the tube joints and the plug, and for a kink in the tube.</td></tr>
+    <tr><td>The heart looks sucked in at rest after a while</td><td>Air has leaked past the plunger. With the servo at rest, open the valve or pull the tube off for a second.</td></tr>
+    <tr><td>The servo buzzes or gets warm at rest</td><td>It is holding against pressure. Reconnect the tube at rest so the resting pressure is zero, or shorten the stroke.</td></tr>
+    <tr><td>The Pico resets when the servo moves</td><td>The supply sags. Check the 1000 µF capacitor, use thicker supply wires and a full 5 A supply.</td></tr>
+    <tr><td>The heart twitches with no signal</td><td>Noise on the input. Raise <code>gate</code> to 0.1, check the sleeve-to-AGND wire, and move the audio cable away from the servo lead.</td></tr>
+    <tr><td>No reaction to the phone</td><td>Type <code>monitor 1</code> and watch <code>level</code>. If it stays near 0, the phone is not sending audio to the jack. If it is low, raise the volume or type <code>level 0.5</code>.</td></tr>
+    <tr><td>Every beat is full strength</td><td>The signal is too loud and clips. Lower the volume until <code>level</code> peaks near 1.00.</td></tr>
+  </table></div>
+</section>
+
+<section class="block" id="checked" data-view="hero">
+  <p class="kicker">Reference</p>
+  <h2>What has been checked</h2>
+  <ul>
+    <li><strong>Printed parts.</strong> All four models are closed solids. The generator checks wall thickness, trapped air and loose fragments, and I confirmed that the pour opening is clear to the top of the mold. Nothing has been printed or test-fitted, so expect to adjust tight holes by hand.</li>
+    <li><strong>Firmware.</strong> The signal-following logic passes desktop tests with simulated jack signals and a generated WAV file. The sketch compiles against stand-in Arduino headers only. It has not been built with the real Pico toolchain or run on a board.</li>
+    <li><strong>Air and silicone.</strong> Swell volume and pressure come from a simplified elastic model. The real figures depend on your silicone, syringe and servo.</li>
+    <li><strong>Core removal.</strong> The 2.7× stretch is computed from the shapes and is within the silicone's rating. Nobody has pulled a core out of this mold.</li>
+    <li><strong>Air unit.</strong> The layout in the 3D view uses typical dimensions for a 150 mL syringe and a standard servo. I did not measure real parts.</li>
+  </ul>
+</section>
+
+<section class="block" id="files" data-view="print">
+  <p class="kicker">Reference</p>
+  <h2>Files, resizing and licence</h2>
+  <p>Everything needed to build the heart is stored inside this page. The archive contains the four STL files, the firmware, the signal tool with four example signals, the script that generates the parts, and the firmware tests.</p>
+  <div class="filerow">
+    <button class="btn primary" data-bundle="all" data-zip="alans-heart.zip">Download all files (.zip)</button>
+    <button class="btn small" data-file="cad/build_cad.py">build_cad.py</button>
+    <button class="btn small" data-file="cad/requirements.txt" data-as="requirements.txt">requirements.txt</button>
+  </div>
+  <p class="save-msg" role="status"></p>
+  <h3>A different size or a softer heart</h3>
+  <p>This heart is the size of an adult male heart filled with blood, which is larger than the often-quoted 12 × 9 × 6 cm. <code>build_cad.py</code> rebuilds every part from the numbers at the top of the file: <code>SCALE</code> for overall size (0.9 gives a smaller heart), <code>WALL</code> for the thinnest wall, <code>CHAMBER_R</code> for the air chamber. It downloads the anatomy it needs on first run.</p>
+  <pre><code>pip install -r requirements.txt
+python build_cad.py                 # about 2 minutes, 7 GB of memory
+python build_cad.py --pitch 1.0     # 15-second draft</code></pre>
+  <p style="margin-top:14px">A softer silicone such as Ecoflex 00-30 swells more for the same stroke and tears more easily.</p>
+  <h3 id="credits">Credits and licence</h3>
+  <p>Heart geometry comes from BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan, obtained from the <a target="_blank" rel="noopener" href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D repository by Kevin Moerman</a>. The mold, core and heart models are derived from it and carry the same licence. Typefaces are Bricolage Grotesque and IBM Plex, both under the SIL Open Font License.</p>
+  <p class="foot">Alan's Heart build guide. The 3D view, the signal generator and the file export run in this page and send nothing anywhere.</p>
+</section>
+
+</main>
+
+<aside class="stage" aria-label="3D model">
+  <canvas id="gl" tabindex="0" aria-label="3D model of the heart and its parts. Drag to rotate, scroll to zoom, shift-drag to move. Arrow keys rotate, plus and minus zoom."></canvas>
+  <div id="overlay"><svg aria-hidden="true"></svg></div>
+  <div class="hud">
+    <div class="where"><div class="n" id="where-n">Build guide</div><div class="t" id="where-t">Alan's Heart</div><div class="c" id="where-c"></div></div>
+    <span class="spacer"></span>
+    <button class="iconbtn" id="btn-zin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4v10M4 9h10"/></svg></button>
+    <button class="iconbtn" id="btn-zout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h10"/></svg></button>
+    <button class="iconbtn" id="btn-reset" title="Reset this view" aria-label="Reset this view"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9a5.5 5.5 0 1 0 1.7-4M3 3v3.2h3.2"/></svg></button>
+    <button class="iconbtn" id="btn-parts" title="Show or hide parts" aria-label="Show or hide parts" aria-expanded="false" aria-controls="parts"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 2.5 15.5 6 9 9.5 2.5 6zM2.5 9.2 9 12.7l6.5-3.5M2.5 12.3 9 15.8l6.5-3.5"/></svg></button>
+  </div>
+  <div class="panel" id="parts" hidden><h4>Parts</h4><div id="parts-list"></div></div>
+  <div class="dock">
+    <div class="grp"><span>Explode</span><input type="range" id="explode" min="0" max="1" step="0.01" value="0" aria-label="Explode the parts"></div>
+    <div class="grp"><span>Cut</span>
+      <div class="seg" role="group" aria-label="Section cut"><button data-cut="off" aria-pressed="true">Off</button><button data-cut="y" aria-pressed="false">Front</button><button data-cut="x" aria-pressed="false">Side</button><button data-cut="z" aria-pressed="false">Top</button></div>
+      <input type="range" id="cutpos" min="-100" max="100" step="1" value="0" aria-label="Cut position" disabled>
+    </div>
+    <div class="grp push">
+      <label class="chk" for="beat-on"><input type="checkbox" id="beat-on" checked> Beat</label>
+      <label class="chk" for="labels-on"><input type="checkbox" id="labels-on" checked> Labels</label>
+    </div>
+  </div>
+</aside>
+</div>
+
+<script type="application/json" id="viewer-json">/*@VIEWER_JSON*/</script>
+<script type="application/octet-stream" id="viewer-bin">/*@VIEWER_B64*/</script>
+<script type="application/json" id="print-json">/*@PRINT_JSON*/</script>
+<script type="application/octet-stream" id="print-bin">/*@PRINT_B64*/</script>
+<script type="application/json" id="files-json">/*@FILES_JSON*/</script>
+<script>
+/*@VIEWER_JS*/
+</script>
+<script>
+/*@APP_JS*/
+</script>
+</body>
+</html>
